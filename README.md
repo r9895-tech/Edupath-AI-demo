@@ -1,1 +1,0 @@
-# Edupath-AI-demo

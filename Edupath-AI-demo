@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPath AI Demo</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6fb;margin:0;padding:0;display:flex;flex-direction:column;align-items:center}
+h1{margin-top:30px}
+.phone{width:320px;height:600px;border:12px solid #222;border-radius:36px;background:white;box-shadow:0 10px 30px rgba(0,0,0,0.2);padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.screen-title{font-weight:bold;font-size:20px;text-align:center}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+button{padding:10px;border:none;border-radius:8px;background:#4a6cf7;color:white;font-size:14px;cursor:pointer}
+button.secondary{background:#ddd;color:#333}
+.controls{margin:20px}
+</style>
+</head>
+<body><h1>EduPath AI – App Demo</h1>
+<p>Entrepreneurship & IPR Project Prototype</p><div class="phone">
+<div class="screen-title" id="title"></div>
+<div class="content" id="content"></div>
+</div><div class="controls">
+<button onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+</div><script>
+const screens=[
+{
+ title:"Welcome",
+ html:`<p style="text-align:center">Build your future learning path with AI</p>
+ <button>Sign Up</button>
+ <button class='secondary'>Login</button>`
+},
+{
+ title:"Create Profile",
+ html:`<p>Name</p><input placeholder="Enter name"/>
+ <p>Education</p><input placeholder="B.Tech / Student"/>`
+},
+{
+ title:"Select Career Goal",
+ html:`<button>Data Scientist</button>
+ <button>Web Developer</button>
+ <button>AI Engineer</button>
+ <button>Cyber Security</button>`
+},
+{
+ title:"Select Interests",
+ html:`<button>Programming</button>
+ <button>Data Analysis</button>
+ <button>Design</button>
+ <button>Problem Solving</button>`
+},
+{
+ title:"AI Skill Analysis",
+ html:`<p>Analyzing your skills...</p>
+ <p>Comparing with industry requirements</p>
+ <p>Finding skill gaps</p>`
+},
+{
+ title:"Roadmap Generated",
+ html:`<p><b>Goal: Data Scientist</b></p>
+ <p>1. Python</p>
+ <p>2. Statistics</p>
+ <p>3. Machine Learning</p>
+ <p>4. Data Visualization</p>`
+},
+{
+ title:"Learning Dashboard",
+ html:`<p>Weekly Tasks</p>
+ <p>Recommended Courses</p>
+ <p>Progress Tracker</p>`
+},
+{
+ title:"Career Readiness",
+ html:`<p>Suggested Projects</p>
+ <p>Resume Tips</p>
+ <p>Mock Interviews</p>
+ <p>Internship Opportunities</p>`
+}
+];
+
+let index=0;
+
+function render(){
+ document.getElementById('title').innerText=screens[index].title;
+ document.getElementById('content').innerHTML=screens[index].html;
+}
+
+function next(){
+ if(index < screens.length-1) index++;
+ render();
+}
+
+function prev(){
+ if(index>0) index--;
+ render();
+}
+
+render();
+</script></body>
+</html>
